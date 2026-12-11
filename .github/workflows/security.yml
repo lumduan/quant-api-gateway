@@ -25,7 +25,7 @@ jobs:
           enable-cache: true
 
       - name: Install Python
-        run: uv python install 3.12
+        run: uv python install   # the version in .python-version (3.11, the production image's)
 
       - name: Install dependencies
         run: uv sync --all-groups --frozen
@@ -56,7 +56,7 @@ jobs:
           enable-cache: true
 
       - name: Install Python
-        run: uv python install 3.12
+        run: uv python install   # the version in .python-version (3.11, the production image's)
 
       - name: Install dependencies
         id: sync

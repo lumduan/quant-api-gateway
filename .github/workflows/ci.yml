@@ -20,6 +20,10 @@ jobs:
     strategy:
       matrix:
         python-version: ["3.11", "3.12"]
+    env:
+      # .python-version pins 3.11 (the production image's). Each matrix leg names its own interpreter
+      # here, or uv would follow the pin and the 3.12 leg would silently test 3.11.
+      UV_PYTHON: ${{ matrix.python-version }}
 
     steps:
       - uses: actions/checkout@v4
