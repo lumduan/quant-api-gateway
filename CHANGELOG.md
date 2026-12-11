@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed — filelock past the 2026-12 advisories; Python pinned to 3.11 (2026-12-11, #484, TK-0672)
+
+- **filelock 4.2.6 → 4.5.0**, lock-only. It is dev tooling only (pre-commit → virtualenv, and
+  pip-audit's cache); the image installs `--no-dev` and never contains it. pip-audit reports
+  advisories against every 4.2.x, so the weekly Security run would stay red without the bump.
+- **`.python-version` is 3.11**, the version the image (`python:3.11-slim`) runs, so a fresh venv
+  and the Security job test production's Python. The CI matrix still tests 3.11 and 3.12: each
+  leg sets `UV_PYTHON` to its own version, so the pin does not override it.
+
 ### Added (feature-execution-engine — Phase 2: execution engine proxy)
 
 - **`/api/v2/engines/execution/*`** — thin reverse proxy to the standalone
