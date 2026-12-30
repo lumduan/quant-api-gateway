@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Removed — the cash-and-carry-set-tfex strategy from the registry (2026-12-30, TK-0676)
+
+- The operator retired cash-and-carry on 2026-12-30. Its containers were stopped and removed on both
+  nodes, its data archived to the NAS, and its repo archived. Its entry was already `active: false`,
+  so every read endpoint already answered 404 for it and the portfolio already left it out: no read
+  changes. The one behaviour that changes is ingest, which accepted reports for an inactive id and
+  now rejects this one. `strategies.json` is baked into the image, so the entry goes now rather than
+  being re-registered by a later rebuild. Past daily reports stay in the database.
+- The registry test anchors on `csm-set` and asserts both retired ids are absent, in the same change
+  (tfex-s50's removal left the test red on `main` from 2026-09-04 to 2026-10-14).
+
 ### Changed — filelock past the 2026-12 advisories; Python pinned to 3.11 (2026-12-11, #484, TK-0672)
 
 - **filelock 4.2.6 → 4.5.0**, lock-only. It is dev tooling only (pre-commit → virtualenv, and

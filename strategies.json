@@ -7,14 +7,6 @@
       "service_url": "http://csm:8000",
       "capital_weight": 1.0,
       "active": true
-    },
-    {
-      "id": "cash-and-carry-set-tfex",
-      "name": "Cash-and-Carry SET/TFEX Basis Arbitrage",
-      "type": "ARBITRAGE_BASIS",
-      "service_url": "http://quant-cash-and-carry-set-tfex:8000",
-      "capital_weight": 0.0,
-      "active": false
     }
   ]
 }

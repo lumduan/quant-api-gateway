@@ -105,22 +105,22 @@ def test_production_strategies_json_parses_with_expected_entries() -> None:
     and contain the registered strategies. Guards against typos / missing
     fields when adding a new strategy.
 
-    Until 2026-10-14 this asserted ``tfex-s50-multi-tf-swing`` was registered.
-    That strategy was deregistered in f2f81c2 (2026-09-04, decommissioned; its
-    repo is archived), and this test failed on ``main`` from then on. The
-    per-entry checks now cover ``cash-and-carry-set-tfex``, the registry's
-    paper-only entry.
+    Retired strategies stay out: each one's container is gone, so re-adding its
+    entry (a revert, say) would register a service nothing answers for, and
+    ingest would again accept its reports. ``tfex-s50-multi-tf-swing`` was
+    deregistered in f2f81c2 (2026-09-04, TK-0523), and this test asserted it
+    was registered until 2026-10-14, red on ``main`` the whole time. So
+    ``cash-and-carry-set-tfex`` (retired 2026-12-30, TK-0676) leaves this test
+    in the same commit that removes its entry.
     """
     repo_root = Path(__file__).resolve().parents[2]
     reg = registry_mod.load_registry(repo_root / "strategies.json")
     ids = {s.id for s in reg.strategies}
     assert "csm-set" in ids
-    assert "cash-and-carry-set-tfex" in ids
-    carry = reg.by_id("cash-and-carry-set-tfex")
-    assert carry is not None
-    assert carry.type == "ARBITRAGE_BASIS"
-    assert carry.service_url == "http://quant-cash-and-carry-set-tfex:8000"
-    assert carry.active is False  # paper-only, excluded from portfolio aggregation
-    # Deregistered on purpose (f2f81c2): its container is gone, so re-adding the
-    # entry (a revert, say) would register a service nothing answers for.
-    assert "tfex-s50-multi-tf-swing" not in ids
+    csm = reg.by_id("csm-set")
+    assert csm is not None
+    assert csm.type == "EQUITY_MOMENTUM"
+    assert csm.service_url == "http://csm:8000"
+    assert csm.active is True
+    for retired in ("tfex-s50-multi-tf-swing", "cash-and-carry-set-tfex"):
+        assert retired not in ids, retired
